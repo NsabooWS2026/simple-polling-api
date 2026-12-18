@@ -1,0 +1,198 @@
+
+
+openapi: 3.0.3
+
+info:
+  title: Simple Polling API
+  description: >
+    REST API for creating polls, retrieving poll details,
+    voting on options, and viewing voting results with pagination.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:5000
+    description: Local development server
+
+tags:
+  - name: Polls
+    description: Create and retrieve polls
+  - name: Votes
+    description: Submit votes and view voting results
+
+paths:
+
+  /api/polls:
+    post:
+      tags:
+        - Polls
+      summary: Create a new poll
+      description: Creates a poll with a question and at least two unique options.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - question
+                - options
+              properties:
+                question:
+                  type: string
+                  example: Which programming language do you prefer?
+                options:
+                  type: array
+                  minItems: 2
+                  items:
+                    type: string
+                  example:
+                    - JavaScript
+                    - Python
+                    - Java
+      responses:
+        "201":
+          description: Poll created successfully
+        "400":
+          description: Invalid poll data
+
+    get:
+      tags:
+        - Polls
+      summary: Get all polls
+      description: Retrieves polls with pagination and their respective vote counts.
+      parameters:
+        - name: page
+          in: query
+          required: false
+          description: Page number (defaults to 1).
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          example: 1
+
+        - name: limit
+          in: query
+          required: false
+          description: Number of polls per page (defaults to 10, maximum 100).
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+          example: 5
+
+      responses:
+        "200":
+          description: Polls retrieved successfully with pagination details.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  pagination:
+                    type: object
+                    properties:
+                      currentPage:
+                        type: integer
+                        example: 1
+                      totalPages:
+                        type: integer
+                        example: 3
+                      totalPolls:
+                        type: integer
+                        example: 15
+                      limit:
+                        type: integer
+                        example: 5
+                  count:
+                    type: integer
+                    example: 5
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        _id:
+                          type: string
+                          example: 65a123456789abcdef123456
+                        question:
+                          type: string
+                          example: Which programming language do you prefer?
+                        options:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              text:
+                                type: string
+                              votes:
+                                type: integer
+                        totalVotes:
+                          type: integer
+                          example: 10
+
+  /api/polls/{id}:
+    get:
+      tags:
+        - Polls
+      summary: Get poll details
+      description: Retrieves a particular poll and its voting results.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: MongoDB poll ID
+          example: 65a123456789abcdef123456
+      responses:
+        "200":
+          description: Poll retrieved successfully
+        "400":
+          description: Invalid poll ID
+        "404":
+          description: Poll not found
+
+  /api/polls/{id}/vote:
+    post:
+      tags:
+        - Votes
+      summary: Vote on a poll
+      description: >
+        Submits a vote for a selected option.
+        Each IP-based voter key can vote only once per poll.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: MongoDB poll ID
+          example: 65a123456789abcdef123456
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - optionIndex
+              properties:
+                optionIndex:
+                  type: integer
+                  minimum: 0
+                  example: 0
+                  description: Zero-based index of the selected option.
+      responses:
+        "201":
+          description: Vote recorded successfully
+        "400":
+          description: Invalid poll ID or option
+        "404":
+          description: Poll not found
+        "409":
+          description: Voter has already voted
