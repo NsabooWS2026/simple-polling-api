@@ -15,6 +15,30 @@ A RESTful API built with Node.js, Express.js, and MongoDB for creating polls, re
 - **Security:** Uses Helmet, CORS, and IP hashing.
 - **API Documentation:** Swagger/OpenAPI documentation.
 
+
+## Live Deployment
+
+- **Live API:** https://simple-polling-api.onrender.com
+- **Swagger API Documentation:** https://simple-polling-api.onrender.com/api-docs
+- **Health Check:** https://simple-polling-api.onrender.com/health
+
+## Deployment
+
+The application is deployed on Render and connected to MongoDB Atlas.
+
+## API Testing
+
+The API endpoints were tested using Swagger UI, covering:
+
+- Creating and retrieving polls.
+- Fetching individual poll details.
+- Casting votes.
+- Preventing duplicate votes.
+- Validating invalid poll IDs and option indexes.
+- Validating empty questions and duplicate options.
+- Health-check endpoint.
+
+
 ## Tech Stack
 
 | Technology | Purpose |
