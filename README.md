@@ -43,7 +43,6 @@ simple-polling-api/
 │   │   └── voteController.js
 │   ├── middleware/
 │   │   ├── errorMiddleware.js
-│   │   └── rateLimiter.js
 │   ├── models/
 │   │   ├── Poll.js
 │   │   └── Vote.js
@@ -67,7 +66,7 @@ simple-polling-api/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/NsabooNS2026/simple-polling-api.git
+git clone https://github.com/NsabooWS2026/simple-polling-api.git
 ```
 
 ### 2. Navigate to the project directory
@@ -234,4 +233,8 @@ The API handles common errors, including:
 
 ---
 
-**Developed as a backend project to explore REST API development, MongoDB integration, validation, security, and voting logic.****Built with Node.js, Express.js, and MongoDB.**
+---
+
+**Developed as a backend project to demonstrate REST API development, MongoDB integration, input validation, security, pagination, and voting logic.**
+
+**Built with Node.js, Express.js, and MongoDB.**
