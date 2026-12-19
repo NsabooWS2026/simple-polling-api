@@ -10,9 +10,8 @@ info:
   version: 1.0.0
 
 servers:
-  - url: http://localhost:5000
-    description: Local development server
-
+  - url: https://simple-polling-api.onrender.com
+    description: Production server
 tags:
   - name: Polls
     description: Create and retrieve polls
